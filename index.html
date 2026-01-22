@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchHub - 客戶支援中心</title>
+    <meta name="description" content="MatchHub 客戶支援中心 - 專業中介配對平台，連接補習老師與學生">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5a52e0;
+            --bg-dark: #1A1A2E;
+            --card-bg: #16213E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --accent: #E94560;
+            --success: #00D9A5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), var(--card-bg));
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .logo {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        
+        .support-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .support-card h2 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .support-card h2 .icon {
+            font-size: 24px;
+        }
+        
+        .support-card p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .contact-item .icon {
+            font-size: 24px;
+            margin-right: 16px;
+            min-width: 32px;
+            text-align: center;
+        }
+        
+        .contact-item .info {
+            flex: 1;
+        }
+        
+        .contact-item .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .contact-item .value {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 16px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .quick-link {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .quick-link:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .quick-link .icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .version-info {
+            background: rgba(0, 217, 165, 0.1);
+            border: 1px solid rgba(0, 217, 165, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .version-info h3 {
+            color: var(--success);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .subscription-info {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        
+        .subscription-info h4 {
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .subscription-info ul {
+            color: var(--text-secondary);
+            font-size: 13px;
+            padding-left: 20px;
+        }
+        
+        .subscription-info li {
+            margin-bottom: 4px;
+        }
+        
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .app-badge {
+            height: 50px;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+            }
+            
+            header {
+                padding: 24px 0;
+            }
+            
+            .logo {
+                font-size: 48px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .support-card {
+                padding: 16px;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎯</div>
+            <h1>MatchHub</h1>
+            <p class="subtitle">專業中介配對平台 · 客戶支援中心</p>
+        </header>
+        
+        <div class="version-info">
+            <h3>📱 應用程式資訊</h3>
+            <p>當前版本：1.0.2</p>
+            <p>支援平台：iOS 16.0+ / iPadOS 16.0+ / Android 8.0+</p>
+        </div>
+        
+        <!-- 聯絡方式 -->
+        <div class="support-card">
+            <h2><span class="icon">📧</span> 聯絡我們</h2>
+            <p>如有任何問題或建議，歡迎透過以下方式聯絡我們：</p>
+            
+            <div class="contact-item">
+                <span class="icon">✉️</span>
+                <div class="info">
+                    <div class="label">客服電郵</div>
+                    <div class="value"><a href="mailto:support@matchhub.app">support@matchhub.app</a></div>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <span class="icon">🕐</span>
+                <div class="info">
+                    <div class="label">服務時間</div>
+                    <div class="value">週一至週五 09:00-18:00 (香港時間)</div>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <span class="icon">⏱️</span>
+                <div class="info">
+                    <div class="label">回覆時間</div>
+                    <div class="value">一般會在 24-48 小時內回覆</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 會員訂閱支援 -->
+        <div class="support-card">
+            <h2><span class="icon">👑</span> 會員訂閱方案</h2>
+            <p>MatchHub 提供多種會員等級，透過 App Store 訂閱購買：</p>
+            
+            <div class="faq-item">
+                <div class="faq-question">🥈 銀牌會員 - HK$99/月</div>
+                <div class="faq-answer">享有佣金85折、優先配對推薦、專屬客服、每月2張優惠券</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">🥇 金牌會員 - HK$199/月</div>
+                <div class="faq-answer">享有佣金75折、最優先配對、專屬經理服務、每月5張優惠券、獨家活動邀請</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">💎 鑽石會員 - HK$399/月</div>
+                <div class="faq-answer">享有佣金65折、VIP專屬配對、1對1專屬經理、無限優惠券、高端資源對接、品牌推廣支援</div>
+            </div>
+            
+            <div class="subscription-info">
+                <h4>📋 訂閱條款</h4>
+                <ul>
+                    <li>訂閱將自動續期，除非在當前訂閱期結束前至少24小時關閉自動續訂</li>
+                    <li>付款將從您的 Apple ID 帳戶扣除</li>
+                    <li>您可以在 App Store 帳戶設定中管理和取消訂閱</li>
+                    <li>取消訂閱後，您仍可使用服務至當前訂閱期結束</li>
+                    <li>免費試用期的未使用部分將在購買訂閱後失效</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 常見問題 -->
+        <div class="support-card">
+            <h2><span class="icon">❓</span> 常見問題</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何註冊 MatchHub 帳戶？</div>
+                <div class="faq-answer">下載應用程式後，點擊「註冊」按鈕，輸入您的電郵地址並設定密碼即可完成註冊。您也可以使用 Apple ID 或 Google 帳戶快速登入。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何成為認證導師？</div>
+                <div class="faq-answer">在「個人資料」頁面上傳您的學歷證明文件和身份證明，我們的團隊將在 1-3 個工作天內完成審核。通過認證後，您的個人資料將顯示認證標誌。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">平台如何保障交易安全？</div>
+                <div class="faq-answer">我們採用託管支付系統，家長付款後資金由平台安全保管，課堂完成並確認後才會釋放給導師，確保雙方權益。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何取消訂閱？</div>
+                <div class="faq-answer">前往 iPhone/iPad 的「設定」>「Apple ID」>「訂閱項目」，找到 MatchHub 訂閱並點擊「取消訂閱」。取消後您仍可使用服務至當前訂閱期結束。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何恢復已購買的訂閱？</div>
+                <div class="faq-answer">在應用程式的「會員升級」頁面，點擊右上角的「恢復購買」按鈕，系統將自動恢復您之前購買的訂閱。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">遇到付款問題怎麼辦？</div>
+                <div class="faq-answer">如遇到付款問題，請先確保您的 Apple ID 已綁定有效的付款方式。如問題持續，請聯絡我們的客服團隊，並提供您的訂單編號以便我們協助處理。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何舉報不當行為？</div>
+                <div class="faq-answer">如發現任何不當行為或詐騙嫌疑，請在應用程式內點擊「舉報」按鈕，或發送電郵至 report@matchhub.app。我們會在 24 小時內跟進處理。</div>
+            </div>
+        </div>
+        
+        <!-- 應用內購買幫助 -->
+        <div class="support-card">
+            <h2><span class="icon">🛒</span> 應用內購買幫助</h2>
+            <p>如果您在購買會員訂閱時遇到問題，請嘗試以下步驟：</p>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. 檢查網絡連接</div>
+                <div class="faq-answer">確保您的設備已連接到穩定的 Wi-Fi 或流動數據網絡。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">2. 確認 Apple ID 付款方式</div>
+                <div class="faq-answer">前往「設定」>「Apple ID」>「付款與運送」，確保您已添加有效的付款方式。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">3. 重新登入 App Store</div>
+                <div class="faq-answer">嘗試登出並重新登入 App Store，然後再進行購買。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">4. 更新應用程式</div>
+                <div class="faq-answer">確保您使用的是最新版本的 MatchHub 應用程式。</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">5. 聯絡支援</div>
+                <div class="faq-answer">如問題仍未解決，請發送電郵至 <a href="mailto:support@matchhub.app">support@matchhub.app</a>，並附上錯誤截圖和您的設備型號。</div>
+            </div>
+        </div>
+        
+        <!-- 快速連結 -->
+        <div class="support-card">
+            <h2><span class="icon">🔗</span> 快速連結</h2>
+            
+            <div class="quick-links">
+                <a href="privacy.html" class="quick-link">
+                    <span class="icon">🔒</span>
+                    <span>私隱政策</span>
+                </a>
+                <a href="terms.html" class="quick-link">
+                    <span class="icon">📜</span>
+                    <span>服務條款</span>
+                </a>
+                <a href="mailto:support@matchhub.app" class="quick-link">
+                    <span class="icon">💬</span>
+                    <span>聯絡客服</span>
+                </a>
+                <a href="mailto:feedback@matchhub.app" class="quick-link">
+                    <span class="icon">💡</span>
+                    <span>意見反饋</span>
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 MatchHub. All rights reserved.</p>
+            <p style="margin-top: 8px;">
+                <a href="privacy.html">私隱政策</a> · 
+                <a href="terms.html">服務條款</a>
+            </p>
+            <p style="margin-top: 16px; font-size: 12px;">
+                開發商：敖創科技有限公司 OuTech Limited
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
